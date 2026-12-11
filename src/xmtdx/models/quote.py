@@ -63,6 +63,9 @@ class SecurityQuote:
     limit_up: float | None    # 涨停价（业务规则计算）
     limit_down: float | None  # 跌停价（业务规则计算）
 
+    unknown_0: int = field(default=0, repr=False)
+    unknown_1: int = field(default=0, repr=False)
+
     # 未知字段：买卖量之后的两个变长整数（保留供进一步分析）
     unknown_2: int = field(default=0, repr=False)  # 未知变长整数 2
     unknown_3: int = field(default=0, repr=False)  # 未知变长整数 3
@@ -72,8 +75,12 @@ class SecurityQuote:
     unknown_6: int = field(default=0, repr=False)  # 原 reversed_bytes6
     unknown_7: int = field(default=0, repr=False)  # 原 reversed_bytes7
     unknown_8: int = field(default=0, repr=False)  # 原 reversed_bytes8
+    unknown_4: int = field(default=0, repr=False)
 
-    # 服务器时间字符串（从 unknown_0 原始整数解析，格式 HH:MM:SS.mmm）
+    # 单只证券行情快照更新时间，不含日期（从 unknown_0 解析）
+    quote_time: str = field(default="", repr=True)
+
+    # 0.2.1 起弃用：兼容旧名称；该字段不是服务器当前墙上时间。
     server_time: str = field(default="", repr=True)
 
     # 原始字节（该股票记录切片）
